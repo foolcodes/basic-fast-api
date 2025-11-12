@@ -12,7 +12,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-@app.post("/user/{}")
+@app.post("/api/signup")
 async def user_sign_up(email: str, name: str, session: AsyncSession = Depends(get_async_session)):
     user = User(name=name, email=email)
     session.add(user)
@@ -20,10 +20,26 @@ async def user_sign_up(email: str, name: str, session: AsyncSession = Depends(ge
     await session.refresh()
     return {"message": "User created successfully", "user_id": str(user.id)}
 
+@app.post("/api/challenges")
+async def create_challenge():
+    pass
 
-@app.get("/getAll")
-async def get_data(session: AsyncSession = Depends(get_async_session)):
-    result = await session.execute(select(User))
-    data = [row[0] for row in result.all()]
+@app.get("/api/challenges")
+async def get_challenges():
+    pass
 
-    return data
+@app.delete("/api/challenges/{id}")
+async def delete_challenge(id:str):
+    pass
+
+@app.get("/api/challenges/get-aim")
+async def get_aim():
+    pass
+
+@app.get("/api/challenges/{id}")
+async def get_challenge_data_from_id():
+    pass
+
+@app.post("/api/challenges/update-note")
+async def update_note():
+    pass
