@@ -63,8 +63,24 @@ async def authenticate_user(email: str, password:str, session: AsyncSession = De
 
 def create_access_token(data: dict):
     to_encode = data.copy()
+    expire = datetime.now() + timedelta(minutes=15)
 
-    expire = datetime.now()
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, JWT_SECRET, algorithm=ALGORITHM)
+    return encoded_jwt
+
+async def get_current_user(token: str = Depends(oauth_2_scheme)):
+    error_to_send = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorized")
+
+    try:
+        payload = jwt.decode(token, algorithms=[ALGORITHM])
+        email: str = payload.get("sub")
+        if email is None:
+            raise error_to_send
+    except Exception:
+        raise error_to_send
+    
+    user = get_user(email)
 
 @app.post("/api/signup")
 async def user_sign_up(payload:Signup, session: AsyncSession = Depends(get_async_session)):
