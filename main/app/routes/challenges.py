@@ -11,7 +11,7 @@ router = APIRouter(
 )
 
 
-@router.post("")
+@router.post("/api/create-challenge")
 async def create_challenge(user_id: str, title: str, aim: str, current_day: int, session : AsyncSession = Depends(get_async_session)):
     try:
         user_uuid = uuid.UUID(user_id)
@@ -49,13 +49,13 @@ async def create_challenge(user_id: str, title: str, aim: str, current_day: int,
         raise HTTPException(status_code=500, detail=f"Error creating challenge: {str(e)}")
 
 
-@router.get("")
+@router.get("/api/challenges")
 async def get_challenges():
     pass
 
 
 
-@router.delete("/{id}")
+@router.delete("/api/{id}")
 async def delete_challenge(id:str, session: AsyncSession = Depends(get_async_session)):
     try:
         query = (select(Challenge).where(Challenge.id == id))
@@ -75,17 +75,17 @@ async def delete_challenge(id:str, session: AsyncSession = Depends(get_async_ses
 
 
 
-@router.get("/get-aim")
+@router.get("/api/get-aim")
 async def get_aim():
     pass
 
 
-@router.get("/{id}")
+@router.get("/api/{id}")
 async def get_challenge_data_from_id():
     pass
 
 
-@router.post("/update-note")
+@router.post("/api/update-note")
 async def update_note():
     pass
 
